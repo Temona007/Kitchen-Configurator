@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kitchen Configurator — Estimate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <p class="brand-title">Kitchen Studio</p>
+        <p class="brand-sub">Configurator · Live estimate</p>
+      </div>
+    </div>
+    <div class="header-total" id="headerTotal" role="status">
+      <span class="header-total-label">Estimated total</span>
+      <span class="header-total-value" id="runningTotal">$0</span>
+    </div>
+  </header>
+
+  <main class="main">
+    <aside class="progress-rail" aria-label="Progress">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <p class="progress-step" id="stepCounter">Step 1 of —</p>
+      <p class="progress-title" id="stepTitle">—</p>
+    </aside>
+
+    <section class="step-panel" id="stepPanel" aria-live="polite">
+      <!-- Injected by app.js -->
+    </section>
+
+    <nav class="step-nav" aria-label="Step navigation">
+      <button type="button" class="btn btn-ghost" id="btnBack" disabled>Back</button>
+      <button type="button" class="btn btn-primary" id="btnNext">Continue</button>
+    </nav>
+  </main>
+
+  <section class="summary-screen" id="summaryScreen" hidden>
+    <div class="summary-inner">
+      <header class="summary-header">
+        <h1 class="summary-heading">Your project estimate</h1>
+        <p class="summary-lead">Review selections below. Save or share this summary for your records.</p>
+      </header>
+      <div class="summary-total-card">
+        <p class="summary-total-label">Estimated project cost</p>
+        <p class="summary-total-value" id="finalTotal">$0</p>
+      </div>
+      <ul class="summary-list" id="summaryList"></ul>
+      <div class="summary-actions">
+        <button type="button" class="btn btn-primary" id="btnPrintPdf">Print / Save as PDF</button>
+        <button type="button" class="btn btn-secondary" id="btnEmail">Email summary</button>
+        <button type="button" class="btn btn-ghost" id="btnRestart">Start over</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Populated for print / PDF (screen: hidden via CSS) -->
+  <div id="printRoot" class="print-root" aria-hidden="true">
+    <h1>Kitchen project estimate</h1>
+    <p class="print-date" id="printDate"></p>
+    <p class="print-total" id="printTotal"></p>
+    <ul id="printList"></ul>
+    <p class="print-disclaimer">Planning estimate only — not a binding quote. Demo pricing for illustration.</p>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
